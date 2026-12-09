@@ -3,7 +3,7 @@
 
   const PRIMARY_CACHE_HEADERS = [
     'x-esa-cache',
-    'x-esa-edge',
+    'x-site-cache-status',
     'age',
     'cache-control',
     'cdn-cache-control',
@@ -15,7 +15,7 @@
   ] as const;
 
   const EXTRA_HEADER_PATTERN =
-    /^(?:x-esa-|x-sveltekit-|x-cache|last-modified$|expires$|pragma$)/i;
+    /^(?:x-esa-|x-site-cache|x-swift-|ali-swift-|x-sveltekit-|x-cache|last-modified$|expires$|pragma$)/i;
 
   interface HeaderRow {
     name: string;
@@ -63,11 +63,11 @@
     error = null;
     const start = performance.now();
     try {
-      const target = window.location.pathname;
+      const target = window.location.pathname + window.location.search;
       const res = await fetch(target, {
         method: 'GET',
         cache: 'no-store',
-        credentials: 'omit',
+        credentials: 'same-origin',
         headers: {
           Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         },
@@ -87,7 +87,7 @@
         generationId,
         generatedAt,
         headers,
-        esaCache: res.headers.get('x-esa-cache'),
+        esaCache: [res.headers.get('x-site-cache-status'), res.headers.get('x-esa-cache')].filter(Boolean).join(' / ') || null,
         age: res.headers.get('age'),
         cdnCacheControl: res.headers.get('cdn-cache-control'),
       };
@@ -208,7 +208,7 @@
               <th class="py-1.5 pr-3">#</th>
               <th class="py-1.5 pr-3">UTC</th>
               <th class="py-1.5 pr-3">Snapshot</th>
-              <th class="py-1.5 pr-3">X-ESA-Cache</th>
+              <th class="py-1.5 pr-3">Cache (L1 / L2)</th>
               <th class="py-1.5 pr-3">Age</th>
               <th class="py-1.5 pr-3">CDN-Cache-Control</th>
               <th class="py-1.5 text-right">RTT</th>
