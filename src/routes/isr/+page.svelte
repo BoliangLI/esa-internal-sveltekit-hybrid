@@ -16,7 +16,7 @@ export const config = {
 };
 
 // Companion data route co-cached & co-invalidated automatically:
-// GET /isr          -> HTML (X-ESA-Cache: MISS -> HIT)
+// GET /isr          -> HTML (cached at edge L1 / PCG L2)
 // GET /isr/__data.json -> SvelteKit load data (co-invalidated by tag/path)`;
 </script>
 

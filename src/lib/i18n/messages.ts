@@ -120,11 +120,11 @@ const en = {
   'isr.elapsedAge': 'Snapshot Age',
   'isr.cacheState': 'Window State',
   'isr.initialWindow': 'Measuring snapshot age…',
-  'isr.statusFresh': 'Within fresh window ({elapsed}s / {ttl}s) — expect X-ESA-Cache: HIT',
+  'isr.statusFresh': 'Within fresh window ({elapsed}s / {ttl}s)',
   'isr.statusExpired': 'Past {ttl}s fresh TTL ({elapsed}s) — next probe serves STALE and refreshes in background',
   'isr.headersHeading': 'Route Config & Companion Data Co-Invalidation',
   'isr.headersNote':
-    'Refreshing within 10s hits the PCG L2 cache (X-ESA-Cache: HIT). Invalidating tag "isr-demo" or path "/isr" via POST /__esa_revalidate evicts both /isr HTML and /isr/__data.json simultaneously.',
+    'Refreshing within 10s serves the cached snapshot (edge L1 or PCG L2 hit). Invalidating tag "isr-demo" or path "/isr" via POST /__esa_revalidate evicts both /isr HTML and /isr/__data.json simultaneously.',
   'isr.inspectorHeading': 'Live Cache Response Headers Inspector',
   'isr.inspectorSubtitle':
     'Sends a same-origin GET request to this route (no-store) and prints live caching headers here and in DevTools Console.',
@@ -332,11 +332,11 @@ const zh: Record<MessageKey, string> = {
   'isr.elapsedAge': '快照已存活',
   'isr.cacheState': '窗口状态',
   'isr.initialWindow': '正在计算快照存活时长…',
-  'isr.statusFresh': '处于新鲜期内（{elapsed}s / {ttl}s）— 预期命中 X-ESA-Cache: HIT',
+  'isr.statusFresh': '处于新鲜期内（{elapsed}s / {ttl}s）',
   'isr.statusExpired': '已超过 {ttl}s 新鲜期（{elapsed}s）— 下次探测将返回 STALE 并后台异步刷新',
   'isr.headersHeading': '路由配置与 /__data.json 联动失效',
   'isr.headersNote':
-    '10 秒内刷新将命中 PCG L2 缓存（X-ESA-Cache: HIT）。通过 POST /__esa_revalidate 按 tag "isr-demo" 或 path "/isr" 失效时，HTML 与 /isr/__data.json 会同步失效。',
+    '10 秒内刷新将命中缓存快照（边缘 L1 或 PCG L2 命中）。通过 POST /__esa_revalidate 按 tag "isr-demo" 或 path "/isr" 失效时，HTML 与 /isr/__data.json 会同步失效。',
   'isr.inspectorHeading': '实时缓存响应头探测面板',
   'isr.inspectorSubtitle':
     '向当前路由发起同源 GET 请求（no-store），在页面与浏览器 Console 中实时打印缓存相关响应头。',

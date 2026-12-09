@@ -158,8 +158,8 @@
         </h2>
         <p class="mt-1 mb-0 text-xs text-[var(--ink-secondary)]">
           {isZh
-            ? '触发刷新后会同时清理 /revalidate 与 /revalidate/__data.json；自动探测可立即确认 X-ESA-Cache: MISS 与新快照 ID。'
-            : 'Invalidating path /revalidate automatically co-invalidates /revalidate/__data.json; auto-probe verifies X-ESA-Cache: MISS and the new Snapshot ID.'}
+            ? '触发刷新后会同时清理 /revalidate 与 /revalidate/__data.json；自动探测可立即确认新快照 ID 与 Age 重置。'
+            : 'Invalidating path /revalidate automatically co-invalidates /revalidate/__data.json; auto-probe verifies the new Snapshot ID and refreshed Age.'}
         </p>
       </div>
       <div class="flex items-center gap-2.5">
