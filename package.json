@@ -10,7 +10,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@alicloud-esa/functions": "^0.1.0",
+    "@alicloud-esa/functions": "^0.1.1-beta.0",
     "@alicloud-esa/sveltekit": "^0.1.1-beta.0",
     "@opentelemetry/api": "1.10.0",
     "@opentelemetry/sdk-node": "0.302.0",
