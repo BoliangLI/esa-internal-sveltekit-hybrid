@@ -47,7 +47,7 @@ export const actions: Actions = {
     const next = [entry, ...existing].slice(0, 8);
 
     cookies.set(COOKIE_NAME, JSON.stringify(next), {
-      path: '/',
+      path: '/actions',
       httpOnly: true,
       sameSite: 'lax',
       secure: url.protocol === 'https:',
@@ -63,7 +63,7 @@ export const actions: Actions = {
 
   clear: async ({ cookies, url }) => {
     cookies.delete(COOKIE_NAME, {
-      path: '/',
+      path: '/actions',
       httpOnly: true,
       sameSite: 'lax',
       secure: url.protocol === 'https:',

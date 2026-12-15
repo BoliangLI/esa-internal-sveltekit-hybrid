@@ -65,7 +65,7 @@
           const res = await fetch(node.url, {
             method: 'GET',
             cache: 'no-store',
-            credentials: 'same-origin',
+            credentials: 'omit',
           });
           const text = await res.text();
           let generationId: string | null = null;
@@ -115,6 +115,7 @@
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
+        credentials: 'omit',
         headers: {
           'Content-Type': 'application/json',
           ...extraHeaders,
