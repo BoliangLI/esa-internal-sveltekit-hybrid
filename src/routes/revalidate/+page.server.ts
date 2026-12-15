@@ -5,7 +5,7 @@ export const config = {
   isr: {
     expiration: 60,
     swr: 120,
-    tags: ['revalidate-demo', 'rev-shared', 'rev-hub'],
+    tags: ['revalidate-demo'],
   },
 };
 
@@ -19,6 +19,6 @@ export const load: PageServerLoad = ({ setHeaders }) => {
     generationId: randomUUID().slice(0, 8),
     ttlSeconds: 60,
     swrSeconds: 120,
-    tag: 'revalidate-demo, rev-shared, rev-hub',
+    tag: 'revalidate-demo',
   };
 };

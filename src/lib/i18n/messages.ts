@@ -71,7 +71,7 @@ const en = {
     'Adapter-level esa({ isr: { routes } }) applies centralized caching with zero route-file cache code.',
   'overview.route.revalidate.mode': 'Revalidate',
   'overview.route.revalidate.summary':
-    '60s ISR test page covering all SvelteKit refresh methods: @alicloud-esa/functions and POST /__esa_revalidate (co-invalidating /__data.json).',
+    'Refresh /revalidate by URL or Tag using the SDK or Webhook.',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
     'Dynamic +page.server.ts renders per request with headers, query reflection, and platform.esa context.',
@@ -284,7 +284,7 @@ const zh: Record<MessageKey, string> = {
     '在 vite.config.ts 中通过 esa({ isr: { routes } }) 集中声明缓存策略，路由文件零侵入。',
   'overview.route.revalidate.mode': '按需刷新',
   'overview.route.revalidate.summary':
-    '60 秒 ISR 按需刷新测试页，覆盖 SvelteKit 全部刷新方式：@alicloud-esa/functions 与 POST /__esa_revalidate（联动失效 /__data.json）。',
+    '通过 SDK 或 Webhook，按 URL 或 Tag 刷新 /revalidate 页面。',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
     '每次请求动态执行 +page.server.ts，实时读取请求头、查询参数与 platform.esa 上下文。',
